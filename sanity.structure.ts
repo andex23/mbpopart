@@ -102,7 +102,7 @@ const YearGalleryPane = (year: number) => function YearGalleryPaneComponent() {
   return React.createElement(PaintingOrderView, {
     defaultYear: year,
     showYearSelector: false,
-    title: `${year} Paintings (Order & Cleanup)`,
+    title: `${year} Paintings (Reorder)`,
     intro: `Use this screen to review just the ${year} section. Reorder, archive, or delete paintings for that year here.`,
     notes: [
       'This screen shows only one year section.',
@@ -143,8 +143,8 @@ export const deskStructure: StructureResolver = (S) =>
             .items([
               singletonItem(S, 'Page Settings & Intro', 'paintingsPage', 'paintingsPage'),
               S.listItem()
-                .title('1. Add / Reorder Year Gallery Paintings')
-                .child(S.component(PaintingOrderPane).title('Add / Reorder Year Gallery Paintings')),
+                .title('1. Arrange Paintings')
+                .child(S.component(PaintingOrderPane).title('Arrange Paintings')),
               S.listItem()
                 .title('2. Edit One Gallery Painting')
                 .child(
@@ -190,9 +190,9 @@ export const deskStructure: StructureResolver = (S) =>
                                   ),
                                 ...getYearsForRange(range).map((year) =>
                                   S.listItem()
-                                    .title(`${year} (Order & Cleanup)`)
+                                    .title(`${year} (Reorder)`)
                                     .child(
-                                      S.component(YearGalleryPane(year)).title(`${year} Paintings (Order & Cleanup)`),
+                                      S.component(YearGalleryPane(year)).title(`${year} Paintings (Reorder)`),
                                     ),
                                 ),
                               ]),

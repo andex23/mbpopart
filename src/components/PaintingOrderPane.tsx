@@ -3,6 +3,8 @@ import SortablePaintingsPane from './SortablePaintingsPane';
 
 const PAINTING_ORDER_QUERY = `*[_type == "painting" && defined(year) && (!defined(inventoryOnly) || inventoryOnly != true) && (!defined(status) || status != "archive")] | order(year desc, sortOrder asc, _updatedAt desc){
   _id,
+  _rev,
+  mainImage,
   title,
   caption,
   year,
@@ -25,7 +27,7 @@ export interface PaintingOrderPaneProps {
 export function PaintingOrderView({
   defaultYear = null,
   showYearSelector = true,
-  title = 'Add / Reorder Year Gallery Paintings',
+  title = 'Arrange Paintings',
   intro = 'Use this screen for the main year gallery: bulk reorder, archive, and delete. Most new paintings should be created as a Year Gallery Painting first. When you need to edit one painting’s Year, Title, Dimensions, Price, Status, or image, use Edit One Gallery Painting instead.',
   notes = [
     'This screen controls the main Paintings gallery only.',

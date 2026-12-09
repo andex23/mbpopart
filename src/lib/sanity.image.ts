@@ -4,6 +4,7 @@ import { isSanityConfigured, sanityClient } from './sanity.client';
 const builder = isSanityConfigured ? imageUrlBuilder(sanityClient) : null;
 
 interface SanityImageOptions {
+  ignoreCrop?: boolean;
   width?: number;
   height?: number;
   fit?: 'clip' | 'crop' | 'fill' | 'fillmax' | 'max' | 'min' | 'scale';
@@ -28,6 +29,7 @@ export function getSanityImageUrl(source: unknown, options: SanityImageOptions =
   }
 
   let chain = imageBuilder.auto('format');
+  if (options.ignoreCrop) chain = chain.ignoreImageParams();
 
   if (typeof options.width === 'number') {
     chain = chain.width(options.width);

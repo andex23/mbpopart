@@ -1,3 +1,4 @@
+import { uniquePaintingImages } from './painting-order';
 import type { Artwork, YearGroup, YearRangeFilter, YearRangeLabelOverrides } from '@/data/artworks';
 import { YEAR_RANGE_FILTERS, getAllArtworks, getYearRangeFilters } from '@/data/artworks';
 import {
@@ -552,7 +553,7 @@ export async function getPaintingsPageContent(): Promise<PaintingsPageView> {
     }),
   ]);
 
-  const cmsArtworks = (paintings ?? [])
+  const cmsArtworks = uniquePaintingImages(paintings ?? [])
     .map(mapPaintingToArtwork)
     .filter((item): item is Artwork => item !== null);
   const yearRanges = getPaintingsYearRanges(page);
@@ -710,12 +711,12 @@ export async function getHappyClientsPageContent(): Promise<HappyClientsPageView
 
   const photos = sortByOrder(page?.photos ?? [])
     .map((photo) => {
-      const image = getSanityImageUrl(photo.image, { width: 1800, fit: 'max' });
+      const image = getSanityImageUrl(photo.image, { width: 1800, fit: 'max', ignoreCrop: true });
       if (!image) {
         return null;
       }
 
-      const thumb = getSanityImageUrl(photo.image, { width: 720, height: 560, fit: 'crop' }) ?? image;
+      const thumb = getSanityImageUrl(photo.image, { width: 720, fit: 'max', ignoreCrop: true }) ?? image;
       return {
         image,
         thumb,

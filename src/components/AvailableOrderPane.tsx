@@ -3,6 +3,8 @@ import SortablePaintingsPane from './SortablePaintingsPane';
 
 const AVAILABLE_ORDER_QUERY = `*[_type == "painting" && defined(showOnAvailablePage) && showOnAvailablePage == true && status in ["available", "sold", "commission"]] | order(sortOrder asc, year desc, _updatedAt desc){
   _id,
+  _rev,
+  mainImage,
   title,
   caption,
   year,

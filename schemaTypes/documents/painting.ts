@@ -191,10 +191,11 @@ export const painting = defineType({
     }),
     defineField({
       name: 'sortOrder',
-      title: 'Manual Sort Order (Optional)',
+      title: 'Display order (managed automatically)',
+      readOnly: true,
       type: 'number',
       group: 'placement',
-      description: 'Lower values appear first within the same year. Easiest method: use Paintings > 1. Add / Reorder Year Gallery Paintings or Available > 1. Reorder Available Page Cards.',
+      description: 'To move a painting, use Paintings > 1. Arrange Paintings or Available > 1. Reorder Available Page Cards.',
       validation: (Rule) => Rule.min(0).max(100000),
     }),
     defineField({
