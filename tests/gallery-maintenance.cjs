@@ -42,3 +42,22 @@ test('full client images ignore CMS crops and do not request a forced aspect rat
   assert.ok(!url.includes('rect='));
   assert.ok(!url.includes('&h='));
 });
+
+test('archive correction respects editorial edits, sale status and the order within the destination year', () => {
+  const { archivePaintings } = require('../src/lib/painting-order.ts');
+  const corrections = require('../src/data/archive-year-corrections.json');
+  const [id, rule] = Object.entries(corrections).find(([, value]) => value.storedYear < value.archiveYear);
+  const item = { ...record(id, rule.asset), year: rule.storedYear, copyrightYear: rule.storedCopyrightYear, sortOrder: 10, status: 'sold' };
+  const neighbor = { ...record('neighbor', 'other-image'), year: rule.archiveYear, sortOrder: 20 };
+  const [corrected, next] = archivePaintings([neighbor, item]);
+  assert.equal(corrected._id, id);
+  assert.equal(next._id, neighbor._id);
+  assert.equal(corrected.year, rule.archiveYear);
+  assert.equal(corrected.copyrightYear, rule.archiveYear);
+  assert.equal(corrected.status, 'sold');
+  assert.equal(item.year, rule.storedYear);
+  for (const edited of [{ ...item, year: 2026 }, { ...item, mainImage: { asset: { _ref: 'replacement' } } }]) {
+    assert.deepEqual(archivePaintings([edited]), [edited]);
+  }
+  assert.equal(archivePaintings([{ ...item, copyrightYear: 1995 }])[0].copyrightYear, 1995);
+});

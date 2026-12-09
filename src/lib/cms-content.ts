@@ -1,4 +1,4 @@
-import { uniquePaintingImages } from './painting-order';
+import { archivePaintings } from './painting-order';
 import type { Artwork, YearGroup, YearRangeFilter, YearRangeLabelOverrides } from '@/data/artworks';
 import { YEAR_RANGE_FILTERS, getAllArtworks, getYearRangeFilters } from '@/data/artworks';
 import {
@@ -553,7 +553,7 @@ export async function getPaintingsPageContent(): Promise<PaintingsPageView> {
     }),
   ]);
 
-  const cmsArtworks = uniquePaintingImages(paintings ?? [])
+  const cmsArtworks = archivePaintings(paintings ?? [])
     .map(mapPaintingToArtwork)
     .filter((item): item is Artwork => item !== null);
   const yearRanges = getPaintingsYearRanges(page);

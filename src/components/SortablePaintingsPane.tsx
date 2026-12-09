@@ -1,6 +1,6 @@
 import React from 'react';
 import { useClient } from 'sanity';
-import { movePainting, uniquePaintingImages } from '@/lib/painting-order';
+import { movePainting, archivePaintings } from '@/lib/painting-order';
 
 type Painting = {
   _id: string; _rev: string; title?: string; caption?: string; year?: number;
@@ -32,7 +32,7 @@ export default function SortablePaintingsPane({ title, query, scope, emptyMessag
   const [dragId, setDragId] = React.useState<string | null>(null);
   const [reload, setReload] = React.useState(0);
   const [hiddenCount, setHiddenCount] = React.useState(0);
-  const selectVisible = React.useCallback((rows: Painting[]) => scope === 'year' ? uniquePaintingImages(rows) : rows, [scope]);
+  const selectVisible = React.useCallback((rows: Painting[]) => scope === 'year' ? archivePaintings(rows) : rows, [scope]);
   const baseline = React.useMemo(() => scope === 'year' ? all.filter(p => p.year === year) : all, [all, scope, year]);
   const dirty = items.map(p => p._id).join('|') !== baseline.map(p => p._id).join('|');
   const years = [...new Set(all.map(p => p.year).filter((y): y is number => typeof y === 'number'))].sort((a, b) => b - a);

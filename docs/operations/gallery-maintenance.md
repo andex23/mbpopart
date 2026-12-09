@@ -10,9 +10,9 @@ The numeric sort field on an individual painting is read-only. Existing drafts h
 
 The audit found 82 pairs sharing exactly the same Sanity image asset among 486 public archive records. 70 pairs have conflicting years. No records or assets were deleted or archived.
 
-The public archive and Arrange Paintings screen show each asset once. `src/data/painting-image-preferences.json` records the most recently edited document in each pair as of this audit. This is a reversible display preference, not verification that its year/title/status is correct. The fixed mapping prevents later sort edits from switching the displayed record. All original records remain in Edit One Gallery Painting. If a selected document stops qualifying for the gallery, the remaining matching document is displayed.
+The archive review traced the disputed Sanity IDs back to their original image URLs using the same ID calculation as the import. All 70 had a dated painting title and caption. In 54 cases the original image folder agreed with that date. For Someday the original Available listing named the exact uploaded file and gave the same date as the archive. Of those 55 supported dates, three were already displayed. The gallery and Arrange Paintings now use the matching record for 45 more. Seven dates use an archive display correction tied to the document, image and imported year. This keeps existing sale information, including the sold status for Someday. A subsequent edit to the document year takes precedence. Reordering saves only the order.
 
-To resolve a disputed pair, check Michel's records, correct the chosen document, and update its asset's preferred document ID in the mapping. Shared titles with different image assets are not deduplicated. Different uploads of the same painting may still require visual review.
+The [15 paintings for review](painting-years-for-review.csv) have conflicting dates on the original site itself. The public selection for those pairs is unchanged pending Michel’s confirmation. This review did not rewrite Sanity documents. All originals remain available in Studio.
 
 ## Happy Client photos
 
