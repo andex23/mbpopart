@@ -61,3 +61,29 @@ test('archive correction respects editorial edits, sale status and the order wit
   }
   assert.equal(archivePaintings([{ ...item, copyrightYear: 1995 }])[0].copyrightYear, 1995);
 });
+
+test('published painting order reads bypass both data caches without changing default CMS reads', async () => {
+  const filename = require.resolve('../src/lib/sanity.fetch.ts');
+  const fetches = [];
+  const origin = { fetch: async (...args) => fetches.push(['origin', ...args]) };
+  const cached = {
+    fetch: async (...args) => fetches.push(['cached', ...args]),
+    withConfig: options => {
+      assert.deepEqual(options, { useCdn: false });
+      return origin;
+    },
+  };
+  const isolated = new Module(filename, module);
+  isolated.filename = filename;
+  isolated.require = id => {
+    assert.equal(id, './sanity.client');
+    return { isSanityConfigured: true, sanityClient: cached };
+  };
+  require.extensions['.ts'](isolated, filename);
+  await isolated.exports.sanityFetch({ query: 'published painting order', revalidate: 0 });
+  await isolated.exports.sanityFetch({ query: 'ordinary content', tags: ['siteSettings'] });
+  assert.deepEqual(fetches, [
+    ['origin', 'published painting order', {}, { cache: 'no-store' }],
+    ['cached', 'ordinary content', {}, { next: { revalidate: 60, tags: ['sanity', 'siteSettings'] } }],
+  ]);
+});
