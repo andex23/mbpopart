@@ -550,6 +550,8 @@ export async function getPaintingsPageContent(): Promise<PaintingsPageView> {
     sanityFetch<CmsPainting[]>({
       query: PAINTINGS_QUERY,
       tags: ['painting'],
+      // Match Studio's published order on the next full gallery request.
+      revalidate: 0,
     }),
   ]);
 

@@ -19,6 +19,12 @@ export async function sanityFetch<T>({
   }
 
   try {
+    if (revalidate === 0) {
+      return await sanityClient.withConfig({ useCdn: false }).fetch<T>(query, params, {
+        cache: 'no-store',
+      });
+    }
+
     return await sanityClient.fetch<T>(query, params, {
       next: {
         revalidate,

@@ -92,7 +92,9 @@ export default function SortablePaintingsPane({ title, query, scope, emptyMessag
       const saved = items.map((p, index) => ({ ...p, sortOrder: (index + 1) * 10, _rev: revisions.get(p._id) ?? p._rev }));
       setAll([...all.filter(p => !saved.some(s => s._id === p._id)), ...saved]);
       setItems(saved);
-      setMessage('Order saved. No separate Publish step is needed. The website may take about a minute to update.');
+      setMessage(scope === 'year'
+        ? 'Order saved. Reload the public gallery to see the new order. No separate Publish step is needed.'
+        : 'Order saved. No separate Publish step is needed. The website may take about a minute to update.');
     } catch (e) {
       setError(e instanceof Error && e.message.startsWith('These paintings') ? e.message : 'The order could not be saved. Your moves are still here. Try again, or reload if another editor has made changes.');
     } finally { setSaving(false); }
